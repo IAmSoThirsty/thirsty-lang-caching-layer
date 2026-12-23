@@ -1,0 +1,570 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Redis integration",
+    "contract": "Real loopback Redis single-primary CAS, TTL, expiry, and failure behavior.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.REDIS",
+        "expected": "Independent clients retain unrelated concurrent writes, revoke expired leases correctly and report server outage.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Memcached support",
+    "contract": "Real loopback Memcached CAS, no leases or persistence claims.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.MEMCACHED",
+        "expected": "Independent clients perform CAS, expired cache items miss, lease is denied, and a server outage stays an error.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "In-memory LRU",
+    "contract": "Clock-driven expiration and bounded per-namespace LRU with explicit miss envelope.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.CLI",
+        "expected": "Installed CLI shows store, get, tag invalidation and miss.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.LRU-TTL",
+        "expected": "Least-recently used victim is deterministic; an entry expires exactly at deadline, and null is still a hit.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Cache-aside",
+    "contract": "A miss reloads from owned SQLite backing or a newer pending value.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.ASIDE-THROUGH",
+        "expected": "An invalidated entry is reloaded from backing and subsequent reads hit the cache.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Write-through/write-behind",
+    "contract": "SQLite backing, cache, queue and rollback are one adapter transaction; no claimed remote write-back.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.ASIDE-THROUGH",
+        "expected": "Write-through survives cache invalidation and restarts.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.BEHIND-ROLLBACK",
+        "expected": "A queued overwrite survives restart; a forced update failure leaves state untouched; flush applies the newest update.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Cache invalidation",
+    "contract": "Exact tag and literal prefix invalidation are CAS-bound to the affected namespace.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.SQLITE-CAS",
+        "expected": "Concurrent invalidation and unrelated put both apply without loss.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.CLI",
+        "expected": "Tag invalidation and subsequent miss are visible in the CLI.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "TTL management",
+    "contract": "Bounded logical deadlines never turn an expired record into a hit.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.LRU-TTL",
+        "expected": "Injected clock confirms exact expiration boundary.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.REDIS",
+        "expected": "Expired item misses on a second real client.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.MEMCACHED",
+        "expected": "Expired item misses on a second real client.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Distributed locking / leases",
+    "contract": "Owner-checked expiry and compare-and-release on one Redis primary; local adapters also issue leases.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.LOCAL-LEASE",
+        "expected": "Old owner cannot release successor after expiry.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.REDIS",
+        "expected": "Two independent clients contend and only current owner releases.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Authorization and receipts",
+    "contract": "Native Thirsty-Lang controls real cache access before any effect; runtime and host validation are distinct.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.VALIDATION",
+        "expected": "Malformed data, incorrect scope or insufficient role cause no database file creation.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.TARL-DENY",
+        "expected": "Actual denied guest output prevents creation of database.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.CLI",
+        "expected": "HAP-1 registration and receipts validate.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CACHE.HOST-REFUSAL",
+        "expected": "Non-loopback targets and unsupported persist effects are blocked.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CACHINGLAYER-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-caching-layer",
+    "owner": "Thirsty",
+    "title": "Production distributed parity",
+    "contract": "An independent platform gate would be needed to claim Redis high availability, remote authentication/TLS, or an interchangeable Memcached locking contract; none is claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "e95719eef1b26325e7225d774b156ff7520b098f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CACHE.DISTRIBUTED-BOUNDARY",
+        "expected": "No high-availability or Memcached lock parity evidence is asserted.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "distributed-production-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

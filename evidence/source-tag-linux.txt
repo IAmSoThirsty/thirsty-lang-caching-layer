@@ -1,0 +1,50 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Redis server 8.0.2 / Debian package 5:8.0.2-3+deb13u3
+Memcached server 1.6.38 / Debian package 1.6.38-1
+Python clients: redis 8.2.1 and pymemcache 4.0.0
+Backend packages checked against the Debian-signed trixie main amd64 index:
+16b5435d05745503f29c8b4ced5bdce3e800ae5370d5f70e6519664d7515cb0f  redis-server
+ca91969383b5e9ea7f278dde513e2bc444914961e19e7d94cda7745a95f6686a  redis-tools
+bbf47b5f9cf76f14b3ced095fb37f5efff7df9d68caf1c68cbe1e0524cbd1606  memcached
+1f7677f1098f9f643806d64a2ed54d14bcd5954e71b63c2aa1e9bb7bcd84d783  liblzf1
+
+Product checks:
+PASS PROD.CACHE.CLI
+PASS PROD.CACHE.LRU-TTL
+PASS PROD.CACHE.VALIDATION
+PASS PROD.CACHE.TARL-DENY
+PASS PROD.CACHE.ASIDE-THROUGH
+PASS PROD.CACHE.BEHIND-ROLLBACK
+PASS PROD.CACHE.SQLITE-CAS
+PASS PROD.CACHE.LOCAL-LEASE
+PASS PROD.CACHE.REDIS
+PASS PROD.CACHE.MEMCACHED
+PASS PROD.CACHE.RUNTIME-BOUNDS
+PASS PROD.CACHE.HOST-REFUSAL
+12/12 passed
+
+Selected C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed source and fixture SHA-256:
+0a9510e573942cec7de123c5c321205880b958b90bf9b659bdd557000b26c63a  fixtures/session.jsonl
+ddd7a1276659e5b918aacfd2daaf344a374f8eeb636e75fcb43f5b293ff9af32  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_cache/__init__.py
+0c232dbe9902042452bae56f7eee240d5b42fee24d912aa5174825996d3b2d79  src/tl_cache/cli.py
+e8b2cb6f7c9a8e8ece876f15a3bc1ec6a62932d0f50c04a3f6582779621b24d4  src/tl_cache/engine.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_cache/policy.tarl
+9ff1e31063d4fb561c86c1423bc6345d1bd8b6b697653627bf26fcc81b69ac97  src/tl_cache/policy.thirsty
+a0c522332c478d5a88646683c64817d5b108e437c15fec3a524d5a4b8292be64  src/tl_cache/store.py
+f7bba4f49625de5c1ab2f4cac5fc2fccc363849d2fd51745a75a7702d05e1633  tests/verify.py
+
+Scope: actual Linux local SQLite, Memory and throwaway loopback backend service processes.
+No external deployments, high availability, cross-host time synchronization, or Memcached leases verified.

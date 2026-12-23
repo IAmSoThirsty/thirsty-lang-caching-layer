@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-caching-layer"
+version = "0.1.0"
+description = "Governed local and loopback caches using Thirsty-Lang 0.9.25"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25"]
+
+[project.optional-dependencies]
+redis = ["redis==8.2.1"]
+memcached = ["pymemcache==4.0.0"]
+test = ["jsonschema==4.26.0"]
+
+[project.scripts]
+tl-cache = "tl_cache.cli:main"
+
+[tool.setuptools.package-data]
+tl_cache = ["*.thirsty", "*.tarl"]

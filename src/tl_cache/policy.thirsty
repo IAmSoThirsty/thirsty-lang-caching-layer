@@ -1,0 +1,29 @@
+module cache_governance: governed
+import "thirst::json" as json
+
+glass permit(kind) { return {"allow":true,"kind":kind,"reason":"scoped_grant"} }
+glass refuse(reason) { return {"allow":false,"kind":"deny","reason":reason} }
+
+glass decide(req) {
+    thirsty (req.requested_namespace != req.authorized_namespace) { return refuse("namespace_mismatch") }
+    thirsty (req.role != "reader" and req.role != "writer") { return refuse("missing_grant") }
+    thirsty (req.ttl_ms < 0 or req.ttl_ms > 86400000) { return refuse("ttl_out_of_scope") }
+    thirsty (req.operation == "get") { return permit("read") }
+    thirsty (req.role != "writer") { return refuse("write_grant_required") }
+    thirsty (req.operation == "put" or req.operation == "remove" or req.operation == "invalidate") {
+        return permit("write")
+    }
+    thirsty (req.operation == "get_aside" or req.operation == "write_through" or req.operation == "write_behind" or req.operation == "flush") {
+        thirsty (req.store != "sqlite") { return refuse("durable_store_required") }
+        return permit("persist")
+    }
+    thirsty (req.operation == "acquire" or req.operation == "release") {
+        thirsty (req.store == "memcached") { return refuse("leases_unsupported") }
+        return permit("lease")
+    }
+    return refuse("unknown_operation")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

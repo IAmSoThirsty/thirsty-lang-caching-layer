@@ -1,0 +1,4 @@
+{"schema":"TL-CACHE-REQUEST-1","op":"put","namespace":"example","key":"catalog:item","value":{"stock":3},"tags":["catalog"],"ttl_ms":10000}
+{"schema":"TL-CACHE-REQUEST-1","op":"get","namespace":"example","key":"catalog:item"}
+{"schema":"TL-CACHE-REQUEST-1","op":"invalidate","namespace":"example","selector":{"tag":"catalog"}}
+{"schema":"TL-CACHE-REQUEST-1","op":"get","namespace":"example","key":"catalog:item"}
